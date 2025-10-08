@@ -62,7 +62,7 @@ class TestSmokeTest():
     self.driver.find_element(By.NAME, "bizname").send_keys("Test Biz")
     self.driver.find_element(By.NAME, "biztitle").send_keys("Tester")
     self.driver.find_element(By.NAME, "submit").click()
-    email = self.driver.find_element(By.NAME, "email")
+    email = WebDriverWait(self.driver, 10).until(expected_conditions.presence_of_element_located((By.NAME, "email")))
     assert email.is_displayed()
 
   def test_admin_login(self):
